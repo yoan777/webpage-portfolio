@@ -1,0 +1,258 @@
+:root {
+    --nav-height: 64px;
+}
+
+/* Use border-box everywhere */
+* { box-sizing: border-box; }
+
+/* Ensure the page fills the viewport and footer can sit at the bottom */
+html, body {
+    height: 100%;
+}
+
+/* Add this near the top of your style.css (before other rules) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
+
+/* Body uses flex so footer can be pushed to the bottom on short pages */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+    color: #e6e6e6;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    /* push content below the fixed nav */
+    padding-top: calc(var(--nav-height) + 12px);
+}
+
+/* Hide any header <h1> if present (title moved into nav) */
+header h1 { display: none; margin: 0; padding: 0; }
+
+/* Fixed navigation */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 8px 32px;
+    z-index: 999;
+    background: linear-gradient(90deg, #e66f78, #f28a8a, #f5b4b4);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+/* Left title */
+.left-title {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.site-title {
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.02rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Center nav */
+.center-links {
+    flex: 1 1 auto;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+.center-links li { display: inline-flex; align-items: center; }
+.center-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.02rem;
+    padding: 6px 10px;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+.center-links a:hover,
+.center-links a.active { opacity: 0.75; }
+
+/* Right icons */
+.right-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+.right-icons img { width: 26px; height: 26px; }
+
+/* Main should expand to fill available vertical space; this keeps footer at page bottom */
+main {
+    flex: 1 0 auto;
+    padding: 40px;
+    text-align: center;
+}
+
+/* Footer sits after main; margin-top:auto is not needed because body is flex and main grows */
+footer {
+    background: #111;
+    color: #aaa;
+    padding: 15px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.03);
+    flex-shrink: 0;
+}
+
+/* Profile image */
+.profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: none;
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* -------------------------
+   Page specific styles (kept compact)
+   ------------------------- */
+
+.about-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: left;
+    hyphens: auto;
+}
+.about-main .about-content p { text-align: justify; text-align-last: left; margin-bottom: 1rem; line-height: 1.6; }
+.about-main .profile-img { display: block; margin: 0 auto 18px; }
+.about-main h2 { text-align: center; margin-top: 0; }
+
+.hobby-list { list-style: none; padding: 0; margin: 12px 0 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 1.05rem; }
+.hobby-list li { text-align: left; margin: 0; line-height: 1.5; }
+
+.site-quote { color: rgba(255,255,255,0.38); font-style: italic; font-size: 0.95rem; text-align: center; margin-top: 40px; margin-bottom: 8px; }
+
+.quote-img { display: block; margin: 18px auto 0; max-width: 220px; width: 40%; border-radius: 8px; filter: grayscale(100%); }
+
+/* Skills/tools */
+.skills-section { margin: 40px auto; max-width: 1000px; width: calc(100% - 80px); text-align: left; }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; align-items: center; }
+.skill-card { display: flex; flex-direction: column; align-items: center; gap: 10px; background: rgba(255,255,255,0.02); border: none; padding: 14px; border-radius: 10px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.skill-card img { width: 56px; height: 56px; object-fit: contain; }
+.skill-card span { color: #f7f7f7; font-weight: 600; font-size: 0.95rem; }
+
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 8px; align-items: center; }
+.tool { display: flex; gap: 12px; align-items: center; justify-content: center; flex-direction: column; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 10px; border: none; transition: transform 0.14s ease, box-shadow 0.14s ease; }
+.tool img { width: 56px; height: 56px; object-fit: contain; }
+.tool span { color: #f7f7f7; font-weight: 600; margin-top: 6px; }
+
+.skills-tools-wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; }
+.skills-card, .tools-card, .contact-card { background: rgba(255,255,255,0.03); border: none; padding: 18px; border-radius: 10px; flex: 1 1 420px; box-sizing: border-box; }
+
+.contact-form { display: flex; flex-direction: column; gap: 10px; }
+.contact-form input, .contact-form textarea { width: 100%; box-sizing: border-box; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.06); color: #fff; padding: 10px 12px; border-radius: 6px; resize: vertical; font: inherit; }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 4px; }
+
+.btn-primary { cursor: pointer; border: none; color: #fff; padding: 10px 14px; font-weight: 700; border-radius: 8px; background: linear-gradient(90deg, #ff8a8a, #ff5e7a); transition: transform 0.15s ease, opacity 0.15s ease; }
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
+
+/* Other page centering */
+.other-section h2 { text-align: center; margin-bottom: 12px; }
+.other-section .site-quote { text-align: center; margin: 14px auto 18px; }
+.other-section .quote-img { display: block; margin: 0 auto 28px; max-width: 480px; width: 60%; border-radius: 6px; filter: grayscale(100%); box-shadow: none; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .skills-tools-wrap { flex-direction: column; }
+    .skills-card, .tools-card, .contact-card { flex: 1 1 100%; }
+    .form-actions { justify-content: center; }
+}
+
+@media (max-width: 800px) {
+    .skill-card img, .tool img { width: 48px; height: 48px; }
+    main { padding: 24px; }
+    .about-main { padding: 24px; }
+}
+
+@media (max-width: 480px) {
+    .right-icons img { width: 22px; height: 22px; }
+    .site-title { font-size: 0.95rem; }
+    .center-links { gap: 18px; font-size: 0.95rem; }
+}
+
+/* Add these contact-related rules to your existing style.css (place near other contact/card styles) */
+
+/* Container for contact items */
+.contact-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Single line item: icon + link */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Icon */
+.contact-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  filter: none; /* keep as-is, or add grayscale if you prefer */
+}
+
+/* Link next to the icon */
+.contact-link {
+  color: var(--link, #8ecbff);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+/* Hover / focus styles */
+.contact-link:hover,
+.contact-link:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Slight responsive tweak: reduce icon/link size on small screens */
+@media (max-width: 480px) {
+  .contact-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .contact-link {
+    font-size: 0.95rem;
+  }
+}
+
+/* If you want a subtle visual separation between items (optional) */
+.contact-card .contact-item + .contact-item {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,0.02);
+}

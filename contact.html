@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="left-title">
+            <a class="site-title" href="index.html">YUAN</a>
+        </div>
+
+        <ul class="center-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a class="active" href="contact.html">Contact</a></li>
+            <li><a href="other.html">Other</a></li>
+        </ul>
+
+        <div class="right-icons" aria-hidden="false">
+            <a href="https://www.instagram.com/yuaann.____" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <img src="instagram.png" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/stuckin4am" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <img src="facebook.png" alt="Facebook">
+            </a>
+            <a href="https://github.com/yoan777" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <img src="github.png" alt="GitHub">
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="skills-section contact-section" id="contact">
+        <h2>Contact</h2>
+
+        <div class="skills-tools-wrap">
+            <div class="skills-card contact-card">
+                <h4>Get in touch</h4>
+                <p>If you'd like to reach out, here's the easiest ways to contact me:</p>
+
+                <!-- Contact items: logo + link on one line -->
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <img src="email.png" alt="Email icon" class="contact-icon">
+                        <a href="mailto:youremail@example.com" class="contact-link">2501115140@student.buksu.edu.ph</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <img src="github.png" alt="GitHub icon" class="contact-icon">
+                        <a href="https://github.com/yoan777" target="_blank" rel="noopener noreferrer" class="contact-link">github.com/yoan777</a>
+                    </div>
+                </div>
+
+                <p class="muted">Or use the form on the right to send a quick message. I'll get back as soon as I can.</p>
+            </div>
+
+            <div class="tools-card contact-card">
+                <h4>Send a message</h4>
+
+                <form class="contact-form" action="mailto:youremail@example.com" method="post" enctype="text/plain" novalidate>
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="your@email.com" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Write a short message..." required></textarea>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 Yuan P. Lazalita</p>
+</footer>
+
+</body>
+</html>
